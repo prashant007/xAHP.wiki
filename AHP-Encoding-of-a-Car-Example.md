@@ -2,6 +2,9 @@ Imagine you want to buy a new car and are trying to decide between, say, a Honda
 
 For our example let's assume that we want to base our decision on price, fuel economy, and safety rating, which are all measured in different units (money, miles-per-gallon, and a number between 1 and 10, respectively).
 
+![image info](./Downloads/AHP.png)
+
+
 ## Language Imports
 We begin by doing enabling the language pragma `DeriveAnyClass`and performing appropriate imports as shown below. The `Map.Strict` and `Tuple` are standard haskell libraries used in the code. `Record`, `Info` and `Valuation` are xAHP modules used for encoding the AHP. 
 

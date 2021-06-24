@@ -6,6 +6,7 @@ For our example let's assume that we want to base our decision on price, fuel ec
 ***
 
 data Car     = Honda | BMW | Toyota
+
 data Feature = Price | MPG | Safety 
 
 

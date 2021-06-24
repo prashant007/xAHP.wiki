@@ -118,3 +118,15 @@ The factor perspective on the MDS tells us that the price is about 2/3 responsib
 > factor honda :: Factor Opinion Feature
 {Personal -> 100% {Price -> 66%, Safety -> 34%}}
 ```
+
+We can apply the same scrutiny to the attribute set of the runner-up, which is called the `barrier` of the value difference `vd`.
+
+```haskell
+> let bmw = barrier vd
+{(MPG,Personal) -> -0.58, (MPG,Expert) -> -0.65}
+
+> factor bmw :: Factor Feature Opinion
+{MPG -> 100% {Personal -> 47%, Expert -> 53%}}
+```haskell
+
+We observe that `MPG` is the only attribute in favor of the BMW and that its value is the result of 47% of `Personal` opinion and 53% of `Expert` opinion. Again, we can obtain the same information in a different format by switching the focus from `Feature` to `Opinion`.

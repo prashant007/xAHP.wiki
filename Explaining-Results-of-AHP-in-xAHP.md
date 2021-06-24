@@ -130,6 +130,6 @@ We can apply the same scrutiny to the attribute set of the runner-up, which is c
 
 > factor bmw :: Factor Feature Opinion
 {MPG -> 100% {Personal -> 47%, Expert -> 53%}}
-```haskell
+```
 
 We observe that `MPG` is the only attribute in favor of the BMW and that its value is the result of 47% of `Personal` opinion and 53% of `Expert` opinion. Again, we can obtain the same information in a different format by switching the focus from `Feature` to `Opinion`.

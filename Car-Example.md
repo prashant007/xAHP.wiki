@@ -28,3 +28,31 @@ we define the appropriate data types:
 
 `data Weight  = Weighted deriving (Eq,Ord,Show,Enum,Bounded,Set)`
 
+Next we can define valence.
+
+`instance Valence Feature where`
+
+     `valence Price = False`
+
+     `valence _     = True`
+
+`instance Valence Opinion`
+
+`instance Valence Weight`
+
+Now we can map carFeatures to opinions:
+
+`carFeatures :: Info Car Feature`
+
+`carFeatures = info [Honda --> [Price --> 34000, MPG --> 30, Safety --> 9.8],`
+
+`                    BMW   --> [Price --> 36000, MPG --> 32, Safety --> 9.1]]`
+
+
+-- (2) Creating a valuation from data (only for opinions)
+--
+vCarF :: Val Car Feature
+vCarF = valuation carFeatures
+
+
+

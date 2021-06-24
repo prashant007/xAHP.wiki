@@ -36,4 +36,17 @@ To see how the cars compare exclusively under our personal or the expert view, w
 ```
 ## Minimal Explanations
 
+Consider the overall decision to buy Honda arrived at after weighing the personal and expert choices as shown below. 
 
+```haskell
+weight :: a -> [(Weight,a)]
+weight x = [Weighted --> x]
+
+carsW :: Val Car (Feature,Opinion,Weight)
+carsW = carOpinions `extendBy` info [
+           Personal --> weight 0.6,Expert --> weight 0.4]
+
+> total carsW
+{Honda -> 50.36, BMW -> 49.64}
+```
+### What is the minimal sufficient explanation for selecting Honda over BMW?

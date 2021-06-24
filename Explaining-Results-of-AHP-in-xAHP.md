@@ -85,6 +85,9 @@ Honda is the best option; it is better than BMW because
 {(Price,Personal), (Safety,Personal)}:1.30 > 
   |{(MPG,Personal), (MPG,Expert)}:-1.23|
 ```
+
+## Focused Explanations
+
 We can also ask directly for an explanation of the decision that is focused just on features.
 
 ```haskell

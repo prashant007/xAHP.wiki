@@ -20,7 +20,7 @@ weights = info [Personal --> weight 60,Expert --> weight 40]
 
 carData = (carFeatures,featureOpinions,weights)
 ```
-We also define a type class `Limit` which allows us to fix the minimum and maximum allowed value for a attribute using the lowerBound (default minimum fixed to 0) and upperBound (default value fixed to maximum of int) functions respectively. For example, it doesn't make sense for the price, fuel efficiency or safaety rating to be negative. Thus, if sensitivity analysis suggests a change beyound the upper and bounds of an attribute then we can easily disregard such a change. 
+We also define a type class `Limit` which allows us to fix the minimum and maximum allowed value for attributes using the lowerBound (default minimum fixed to 0) and upperBound (default value fixed to maximum of int) functions respectively. For example, it doesn't make sense for the price, fuel efficiency or safaety rating to be negative. Thus, if sensitivity analysis suggests a change beyound the upper and bounds of an attribute then we can easily disregard such a change. 
  
 ```haskell
 instance Limit Feature where

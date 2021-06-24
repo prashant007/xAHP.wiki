@@ -46,7 +46,61 @@ carsW :: Val Car (Feature,Opinion,Weight)
 carsW = carOpinions `extendBy` info [
            Personal --> weight 0.6,Expert --> weight 0.4]
 
+> carsW
+{Honda ->
+    {(Price, Personal,Weighted) -> 15.43,
+     (MPG,   Personal,Weighted) ->  8.71,
+     (Safety,Personal,Weighted) ->  6.22, 
+     (Price, Expert,  Weighted) ->  6.17, ...},
+ BMW ->   
+    {(Price, Personal,Weighted) -> 14.57,
+     (MPG,   Personal,Weighted) ->  9.29,
+     (Safety,Personal,Weighted) ->  5.78,
+     (Price, Expert,  Weighted) ->  5.83, ...}
+
 > total carsW
 {Honda -> 50.36, BMW -> 49.64}
 ```
 ### What is the minimal sufficient explanation for selecting Honda over BMW?
+
+The first thing we notice is that the dimension `Weight` in `carsW` does not contribute anything to distinguishing between different attributes, because it has only one attribute `Weighted`. Its sole purpose (stemming from the AHP approach) is to consolidate the valuations into a normalized range between 0 and 100. We can simplify the attribute structure and shrink the dimensional space by simply removing the `Weight` dimension while keeping the values.
+
+```haskell
+> let cars = shrinkVal carsW :: Val Car (Feature,Opinion)
+{Honda -> 
+   {(Price,Personal)  -> 15.43, (Price,Expert)  ->  6.17,
+    (MPG,Personal)    ->  8.71, (MPG,Expert)    ->  9.68,
+    (Safety,Personal) ->  6.22, (Safety,Expert) ->  4.15},
+ BMW ->   
+   {(Price,Personal)  -> 14.57, (Price,Expert)  ->  5.83,
+    (MPG,Personal)    ->  9.29, (MPG,Expert)    -> 10.32,
+    (Safety,Personal) ->  5.78, (Safety,Expert) ->  3.85}}
+```
+
+We can put all the information together into a function `explain` that determines the two best choices in a valuation and compares them via a critical set of attributes. The output of `explain` for our car example looks like below. The explanation says that the total positive value attributed to the personal opinion about price and safety is enough to overcome the negative value that results from the personal and expert opinion about the fuel efficiency.
+
+```haskell
+> explain cars :: Explanation Car (Feature,Opinion)
+Honda is the best option; it is better than BMW because
+{(Price,Personal), (Safety,Personal)}:1.30 > 
+  |{(MPG,Personal), (MPG,Expert)}:-1.23|
+```
+We can also ask directly for an explanation of the decision that is focused just on features.
+
+```haskell
+> explain $ focus cars :: Explanation Car Feature
+Honda is the best option; it is better than BMW because
+{Price, Safety} : 1.94 > |{MPG} : -1.23|
+```
+Similarly, we can focus only on opinions.
+
+```
+> explain $ focus cars :: Explanation Car Opinion
+Honda is the best option; it is better than BMW because
+{Personal} : 0.72 > |{Expert} : -0.01|
+```
+The above explanation that the personal opinions play an overwhelming role in the decision of slecting Honda over BMW.
+
+We can also analyze the impact of a specific dimension on the decision. The function `factor` computes the impact of the different attributes in one specific dimension on the valuation.
+
+

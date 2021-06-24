@@ -104,11 +104,10 @@ Honda is the best option; it is better than BMW because
 ```
 The above explanation says that the personal opinions play an overwhelming role in the decision of slecting Honda over BMW.
 
-We can also analyze the impact of a specific dimension on the decision. The function `factor` computes the impact of the different attributes in one specific dimension on the valuation.
-
+We can also analyze the impact of a specific dimension on the decision. The function `factor` computes the impact of the different attributes in one specific dimension on the valuation. 
 ```haskell
 
-> let vd = diff cars Honda BMW
+> let vd = diff cars Honda BMW   -- value difference between Honda and BMW
       honda:_ = mds vd
 
 > factor honda :: Factor Feature Opinion

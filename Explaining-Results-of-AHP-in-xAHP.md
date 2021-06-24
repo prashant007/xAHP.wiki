@@ -99,8 +99,22 @@ Similarly, we can focus only on opinions.
 Honda is the best option; it is better than BMW because
 {Personal} : 0.72 > |{Expert} : -0.01|
 ```
-The above explanation that the personal opinions play an overwhelming role in the decision of slecting Honda over BMW.
+The above explanation says that the personal opinions play an overwhelming role in the decision of slecting Honda over BMW.
 
 We can also analyze the impact of a specific dimension on the decision. The function `factor` computes the impact of the different attributes in one specific dimension on the valuation.
 
+```haskell
 
+> let vd = diff cars Honda BMW
+      honda:_ = mds vd
+
+> factor honda :: Factor Feature Opinion
+{Price -> 66% {Personal -> 100%}, 
+ Safety -> 34% {Personal -> 100%}}
+```
+The factor perspective on the MDS tells us that the price is about 2/3 responsible for selecting the Honda, and the safety rating counts for 1/3 of the decision, where for both of these aspects we only need to take into account the personal judgment, and the expert opinion doesn't really matter. In this case, since we only have 2 dimensions to work with, the focus on \prog{Opinion} gives us the same information in a slightly different form.
+
+```haskell
+> factor honda :: Factor Opinion Feature
+{Personal -> 100% {Price -> 66%, Safety -> 34%}}
+```

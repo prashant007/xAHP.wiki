@@ -78,13 +78,9 @@ instance Valence Weight
 To facilitate a comparison between the various attributes of `Feature` (like `Price`, `MPG`, and `Safety`), we can normalize all attributes by mapping them to values in a common numeric interval such as 0..100 where larger numbers represent better values. This normalization is achieved by the function `valuation`. The resulting type `Val` is a type synonym for `Info` but carries only normalized values.
 
 ```haskell
-v3CarF :: Val Car Feature
-v3CarF = valuation threeCars
-
-> valuation threeCars
-{Honda ->  {Price -> 31.2, MPG -> 32.6, Safety -> 34.6},
- BMW ->    {Price -> 29.5, MPG -> 34.8, Safety -> 32.2},
- Toyota -> {Price -> 39.3, MPG -> 32.6, Safety -> 33.2}}
+> valuation carFeatures
+{Honda -> {Price -> 51.43, MPG -> 48.39, Safety -> 51.85},
+ BMW   -> {Price -> 48.57, MPG -> 51.61, Safety -> 48.15}}
 ```
 
 ## Selecting the Best Car (Priority Synthesis)

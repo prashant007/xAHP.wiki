@@ -2,7 +2,7 @@ Imagine you want to buy a new car and are trying to decide between, say, a Honda
 
 For our example let's assume that we want to base our decision on price, fuel economy, and safety rating, which are all measured in different units (money, miles-per-gallon, and a number between 1 and 10, respectively).
 
-![image info](./Downloads/AHP.png)
+<img src="C:\Users\prash\Downloads\AHP.png" alt="MarineGEO circle logo" style="height: 100px; width:100px;"/>
 
 
 ## Language Imports

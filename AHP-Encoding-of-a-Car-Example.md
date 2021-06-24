@@ -1,9 +1,8 @@
 Imagine you want to buy a new car and are trying to decide between, say, a Honda CRV and a BMW X1. If the comparison is based on only one attribute, such as price or fuel economy, the decision is easy, at least if the attribute is measured with values from a type with a total order. More realistically, however, the decision must take into account several different attributes that cannot be directly compared with one another. 
 
-For our example let's assume that we want to base our decision on price, fuel economy, and safety rating, which are all measured in different units (money, miles-per-gallon, and a number between 1 and 10, respectively).
+For our example let's assume that we want to base our decision on price, fuel economy, and safety rating, which are all measured in different units (money, miles-per-gallon, and a number between 1 and 10, respectively). An AHP model of our example is shown below. 
 
-<img src="picc.io/p/zPXrxXp.PNG" width="500" height="600">
-
+<img src="https://i.ibb.co/zR4vZwf/AHP.png" alt="AHP" height="300" width="400">
 
 ## Language Imports
 We begin by doing enabling the language pragma `DeriveAnyClass`and performing appropriate imports as shown below. The `Map.Strict` and `Tuple` are standard haskell libraries used in the code. `Record`, `Info` and `Valuation` are xAHP modules used for encoding the AHP. 
@@ -108,13 +107,9 @@ We can also generate carsW in one go as shown below:
 carsW :: Val Car (Feature,Opinion,Weight)
 carsW = featureVal `extendBy` featureOpinions`extendBy` weights
 ```
-By computing the total of the valuation we obtain the final verdict about how the cars' values compare according to the model.
+By computing the total of the valuation we obtain the final verdict about how the cars' values compare according to the model. Here Honda edges out BMW marginally.  
 
 ```haskell
 > total carsW
 {Honda -> 50.36, BMW -> 49.64}
 ```
-
-
-
-
